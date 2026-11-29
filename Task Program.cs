@@ -95,5 +95,14 @@ static void RR()
         Console.WriteLine(
             $"{p.Pid,-5} {p.ArrivalTime,-8} {p.BurstTime,-8} {p.Priority,-10} {p.CompletionTime,-12} {p.TurnaroundTime,-12} {p.WaitingTime,-8}");
     }
+    if (results.Count > 0)
+    {
+        double avgTurnaround = results.Average(p => p.TurnaroundTime);
+        double avgWaiting = results.Average(p => p.WaitingTime);
+
+        Console.WriteLine();
+        Console.WriteLine($"Average Turnaround Time: {avgTurnaround:F2}");
+        Console.WriteLine($"Average Waiting Time:    {avgWaiting:F2}");
+    }
   }
 }
