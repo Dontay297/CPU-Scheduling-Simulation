@@ -83,8 +83,8 @@ static void RR()
 
     printResults(results, scheduler);
   }
-static void printResults(List<Process> results, IScheduler scheduler)
-{
+  static void printResults(List<Process> results, IScheduler scheduler)
+  {
     Console.WriteLine($"\n*** {scheduler.Name} Scheduling ***\n");
 
     Console.WriteLine(
@@ -95,4 +95,5 @@ static void printResults(List<Process> results, IScheduler scheduler)
         Console.WriteLine(
             $"{p.Pid,-5} {p.ArrivalTime,-8} {p.BurstTime,-8} {p.Priority,-10} {p.CompletionTime,-12} {p.TurnaroundTime,-12} {p.WaitingTime,-8}");
     }
+  }
 }
