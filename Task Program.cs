@@ -24,6 +24,8 @@ class TaskProgram
       Console.WriteLine("4 EXIT");
       Console.WriteLine("Tell me, what type of algorithm do you want use ?");
 
+      int.TryParse(Console.ReadLine(), out choice);
+
       switch (choice)
       {
         case 1: FCFS();
