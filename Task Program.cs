@@ -83,16 +83,16 @@ static void RR()
 
     printResults(results, scheduler);
   }
-
-  static void printResults(List<Process> results, IScheduler scheduler)
-  {
+static void printResults(List<Process> results, IScheduler scheduler)
+{
     Console.WriteLine($"\n*** {scheduler.Name} Scheduling ***\n");
-    
-    Console.WriteLine("Process ID | Arrival Time | Burst Time | Priority | Completion Time | Turnaround Time | Waiting Time");
+
+    Console.WriteLine(
+        $"{"PID",-5} {"Arrival",-8} {"Burst",-8} {"Priority",-10} {"Completion",-12} {"Turnaround",-12} {"Waiting",-8}");
+
     foreach (var p in results)
     {
-      Console.WriteLine($"{p.Pid} | {p.ArrivalTime} | {p.BurstTime} | {p.Priority} | {p.CompletionTime} | {p.TurnaroundTime} | {p.WaitingTime}");
+        Console.WriteLine(
+            $"{p.Pid,-5} {p.ArrivalTime,-8} {p.BurstTime,-8} {p.Priority,-10} {p.CompletionTime,-12} {p.TurnaroundTime,-12} {p.WaitingTime,-8}");
     }
-  }
-
 }
