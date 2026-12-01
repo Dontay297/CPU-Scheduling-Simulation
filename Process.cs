@@ -29,13 +29,25 @@ public int TotalIoTime {get; set;}
 public int TurnaroundTime => CompletionTime - ArrivalTime;
 public int WaitingTime => TurnaroundTime - BurstTime;
 
-public Process(int pid, int arrival, int burst, int priority)
+public Process(
+    int pid,
+    int arrival,
+    int burst,
+    int priority,
+    int ioStart = -1,
+    int ioDuration = 0)
 {
     Pid = pid;
     ArrivalTime = arrival;
     BurstTime = burst;
     RemainingBurst = burst;
     Priority = priority;
+
+    if (ioStart >= 0)
+    {
+        IoRequests.Add(
+            new IoRequest(ioStart, ioDuration));
+    }
 }
 
 public IoRequest GetDueIoRequest()
