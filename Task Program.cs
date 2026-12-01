@@ -14,9 +14,9 @@ class TaskProgram
       //Remeber to add processes.cvs data here//
       int choice = 0;
       Console.WriteLine("Hello, welcome to the CPU Task Schedluling Program");
-      _processes.Add(new Process(1, 0, 5, 1));
-      _processes.Add(new Process(2, 1, 3, 2));
-      _processes.Add(new Process(3, 2, 7, 1));
+      _processes.Add(new Process(1, 0, 10, 1, 2, 3));
+      _processes.Add(new Process(2, 1, 4, 2));
+      _processes.Add(new Process(3, 2, 3, 1));
 
     do{
       Console.WriteLine("==== Main Tasks ====");
