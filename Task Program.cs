@@ -86,10 +86,17 @@ static void RR()
     Console.WriteLine($"\n*** {scheduler.Name} Scheduling ***\n");
 
     Console.WriteLine(
-        $"{"PID",-5} {"Arrival",-8} {"Burst",-8} {"Priority",-10} {"Completion",-12} {"Turnaround",-12} {"Waiting",-8}");
+      $"{"PID",-5} {"Arrival",-8} {"Burst",-8} {"Priority",-10} {"IOStart",-8} {"IOLength",-10} {"Completion",-12} {"Turnaround",-12} {"Waiting",-8}");
 
     foreach (var p in results)
     {
+        string ioStart = p.IoRequests.Count > 0
+          ? p.IoRequests[0].AtCpuTime.ToString()
+          : "-";
+
+        string ioLength = p.IoRequests.Count > 0
+          ? p.IoRequests[0].Duration.ToString()
+          : "-";
         Console.WriteLine(
             $"{p.Pid,-5} {p.ArrivalTime,-8} {p.BurstTime,-8} {p.Priority,-10} {p.CompletionTime,-12} {p.TurnaroundTime,-12} {p.WaitingTime,-8}");
     }
