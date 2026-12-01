@@ -17,6 +17,26 @@ class TaskProgram
       _processes.Add(new Process(1, 0, 10, 1, 2, 3));
       _processes.Add(new Process(2, 2, 6, 2, 1, 2));
       _processes.Add(new Process(3, 4, 8, 1, 3, 1));
+      _processes.Add(new Process(4, 5, 5, 3));
+      _processes.Add(new Process(5, 6, 7, 2, 2, 2));
+      
+      _processes.Add(new Process(6, 7, 4, 1));
+      _processes.Add(new Process(7, 8, 9, 3, 4, 1));
+      _processes.Add(new Process(8, 10, 6, 2));
+      _processes.Add(new Process(9, 11, 3, 1, 1, 2));
+      _processes.Add(new Process(10, 12, 8, 2));
+      
+      _processes.Add(new Process(11, 13, 5, 3));
+      _processes.Add(new Process(12, 14, 7, 1, 3, 2));
+      _processes.Add(new Process(13, 15, 4, 2));
+      _processes.Add(new Process(14, 16, 6, 1, 2, 1));
+      _processes.Add(new Process(15, 18, 8, 3));
+      
+      _processes.Add(new Process(16, 19, 5, 2, 1, 3));
+      _processes.Add(new Process(17, 20, 7, 1));
+      _processes.Add(new Process(18, 21, 4, 2, 2, 2));
+      _processes.Add(new Process(19, 22, 9, 1, 4, 1));
+      _processes.Add(new Process(20, 24, 6, 3));
 
     do{
       Console.WriteLine("==== Main Tasks ====");
