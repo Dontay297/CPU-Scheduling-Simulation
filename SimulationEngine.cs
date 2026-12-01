@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.ExceptionServices;
-
+using System;
 
 
 namespace CPUSchedulingSimulation;
@@ -9,13 +9,34 @@ namespace CPUSchedulingSimulation;
 public class SimulationEngine
 {
     private readonly IScheduler _scheduler;
+    
+    public List<string> GanttChart { get; } = new();
 
     public SimulationEngine(IScheduler scheduler)
     {
         _scheduler = scheduler;
     }
+    
+public void PrintGanttChart()
+{
+    Console.WriteLine("\nGantt Chart:");
 
-    public List<Process> Run(List<Process> processes)
+    foreach (var item in GanttChart)
+    {
+        Console.Write($"|{item}");
+    }
+
+    Console.WriteLine("|");
+
+    for (int i = 0; i <= GanttChart.Count; i++)
+    {
+        Console.Write($"{i,-4}");
+    }
+
+    Console.WriteLine();
+}
+
+public List<Process> Run(List<Process> processes)
     {
         int time = 0;
         var notArrived = new List<Process>(processes);
@@ -85,9 +106,15 @@ public class SimulationEngine
 
             if (running != null)
             {
+                GanttChart.Add($"P{running.Pid}");
+                
                 running.RemainingBurst -= 1;
                 running.CpuTimeUsed += 1;
                 ticksThisTurn += 1;
+            }
+            else
+            {
+                GanttChart.Add("IDLE");
             }
 
             foreach(var p in readyQueue)
