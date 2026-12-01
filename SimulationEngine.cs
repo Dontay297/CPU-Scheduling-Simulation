@@ -23,7 +23,7 @@ public void PrintGanttChart()
 
     foreach (var item in GanttChart)
     {
-        Console.Write($"|{item}");
+        Console.Write($"|{item, -5}");
     }
 
     Console.WriteLine("|");
