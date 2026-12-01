@@ -9,8 +9,8 @@ class TaskProgram
   static List<Process> _processes = new();
     static void Main()
     {
-       EngineTests.RunAll();
-       return;
+       //EngineTests.RunAll();
+       //return;
       //Remeber to add processes.cvs data here//
       int choice = 0;
       Console.WriteLine("Hello, welcome to the CPU Task Schedluling Program");
