@@ -30,7 +30,7 @@ public void PrintGanttChart()
 
     for (int i = 0; i <= GanttChart.Count; i++)
     {
-        Console.Write($"{i,-4}");
+        Console.Write($"{i,-6}");
     }
 
     Console.WriteLine();
