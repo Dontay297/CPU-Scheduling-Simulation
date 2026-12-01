@@ -80,7 +80,10 @@ static void RR()
     var results = engine.Run(processCopies);
 
     printResults(results, scheduler);
+
+    engine.PrintGanttChart();
   }
+  
 static void printResults(List<Process> results, IScheduler scheduler)
 {
     Console.WriteLine($"\n*** {scheduler.Name} Scheduling ***\n");
