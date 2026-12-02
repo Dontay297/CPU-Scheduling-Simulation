@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Runtime.ExceptionServices;
 using System;
 
 
@@ -8,15 +6,17 @@ namespace CPUSchedulingSimulation;
 
 public class SimulationEngine
 {
+    // Scheduler used to determine process selection and preemption
     private readonly IScheduler _scheduler;
-    
+
+    // Stores CPU execution history for Gantt chart generation
     public List<string> GanttChart { get; } = new();
 
     public SimulationEngine(IScheduler scheduler)
     {
         _scheduler = scheduler;
     }
-    
+// Displays the recorded CPU execution timeline   
 public void PrintGanttChart()
 {
     Console.WriteLine("\nGantt Chart:");
@@ -35,7 +35,8 @@ public void PrintGanttChart()
 
     Console.WriteLine();
 }
-
+    
+// Executes the simulation until all processes have completed
 public List<Process> Run(List<Process> processes)
     {
         int time = 0;
@@ -47,9 +48,10 @@ public List<Process> Run(List<Process> processes)
         Process ioDevice = null;
         int ticksThisTurn = 0;
 
-        
+        // Continues execution until every process has terminated
         while (finished.Count < processes.Count)
         {
+            // Move newly arrived processes into the ready queue
             for (int i = notArrived.Count -1; i >= 0; i--)
             {
              if (notArrived[i].ArrivalTime == time)
@@ -60,13 +62,15 @@ public List<Process> Run(List<Process> processes)
                     notArrived.RemoveAt(i);
                 }
             }
-
+            // Return process to the ready queue when I/O finishes
             if(ioDevice != null && ioDevice.IoTimeRemaining == 0)
             {
                 ioDevice.State = ProcessState.Ready;
                 readyQueue.Add(ioDevice);
                 ioDevice = null;
             }
+            
+            // Assign the next waiting process to the I/O device
             if (ioDevice == null && ioQueue.Count > 0)
             {
                 ioDevice = ioQueue[0];
@@ -75,7 +79,7 @@ public List<Process> Run(List<Process> processes)
 
             if (running != null)
             {
-                
+                // Check whether the scheduler requires preemption
                 if (_scheduler.ShouldPreempt(running,readyQueue,ticksThisTurn)){
                     running.State = ProcessState.Ready;
                     readyQueue.Add(running);
@@ -84,11 +88,12 @@ public List<Process> Run(List<Process> processes)
 
             }
 
-
+            // Select the next process from the ready queue
             if (running == null)
             {
                 var next = _scheduler.PickNext(readyQueue);
-               
+                
+               // Execute one CPU tick for the running process
                if (next != null){
                 readyQueue.Remove(next);
                 next.State = ProcessState.Running;
@@ -116,19 +121,22 @@ public List<Process> Run(List<Process> processes)
             {
                 GanttChart.Add("IDLE");
             }
-
+            
+            // Track time spent waiting in the ready queue
             foreach(var p in readyQueue)
             {
                 p.ReadyQueueTime += 1;
             }   
-            
+
+            // Execute one I/O tick for the process using the I/O device
             if(ioDevice != null)
             {
                 ioDevice.TotalIoTime += 1;
                 ioDevice.IoTimeRemaining -= 1;
             }   
 
-
+            // Determine whether the running process terminates
+            // or request and I/O operation
             if (running != null)
             {
                 if (running.RemainingBurst == 0){
