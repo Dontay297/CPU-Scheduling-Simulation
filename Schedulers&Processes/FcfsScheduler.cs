@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Numerics;
 
 namespace CPUSchedulingSimulation;
-
+// Implement FCFS scheduling
+// Processes are selected based on arrival time
 public class FcfsScheduler : IScheduler
 {
     public string Name => "FCFS";
-
+    // Picks the process that arrived first 
+    // if arrival times are equal, the lower PID is chosen
     public Process PickNext(List<Process> readyQueue)
     {
        Process best = null;
@@ -21,6 +21,8 @@ public class FcfsScheduler : IScheduler
         return best;
         
     }
+    // checks if current process should be preempted 
+    // supports the I/O preemption
 
     public bool ShouldPreempt(Process running, List<Process> readyQueue, int ticksUsedThisTurn)
     {
