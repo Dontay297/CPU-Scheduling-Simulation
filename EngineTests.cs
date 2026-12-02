@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace CPUSchedulingSimulation;
-
+// Contains test cases used to verify scheduling behavior
+// metric calcs and I/O handling
 public static class EngineTests
 {
     static int _failures = 0;
-
+    
+    // executes all at the same time
     public static void RunAll()
     {
         Test1_SingleProcess();
@@ -19,6 +21,7 @@ public static class EngineTests
         Console.WriteLine(_failures == 0 ? "ALL TESTS PASSED" : $"{_failures} CHECK(S) FAILED");
     }
 
+    // Verifies exection of a single process with no I/O
     static void Test1_SingleProcess()
     {
         Console.WriteLine("Test 1: one process, burst 3, no I/O");
@@ -32,6 +35,8 @@ public static class EngineTests
         Check("P1 waiting", p1.WaitingTime, 0);
     }
 
+    // Verifies that I/O request correctly delay execution 
+    // update I/O statistics
     static void Test2_SingleProcessWithIo()
     {
         Console.WriteLine("Test 2: one process, burst 6, I/O after 2 ticks lasting 3");
@@ -47,6 +52,7 @@ public static class EngineTests
         Check("P1 ready queue time", p1.ReadyQueueTime, 0);
     }
 
+    // Verifies FCFS behaviro for multiple processes
     static void Test3_ThreeProcessesFcfs()
     {
         Console.WriteLine("Test 3: arrivals 0,1,2 with bursts 5,3,2, no I/O");
@@ -73,6 +79,7 @@ public static class EngineTests
         Check("P3 ready queue time", p3.ReadyQueueTime, 6);
     }
 
+    // Validates instructors input
     static void Test4_InstructorExample()
 {
     Console.WriteLine("Test 4: instructor example (shared I/O, preemptive FCFS)");
@@ -91,6 +98,7 @@ public static class EngineTests
     Check("P3 ready queue time", done.First(p => p.Pid == 3).ReadyQueueTime, 13);
 }
 
+    // compares actual expected values and reports pass/fail 
     static void Check(string label, int actual, int expected)
     {
         if (actual == expected)
