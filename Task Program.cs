@@ -1,9 +1,11 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using System.Diagnostics;
+
 namespace CPUSchedulingSimulation;
 
+// Main program that provides the user interface
+// and runs the selected scheduling algorithm
 class TaskProgram
 {
   static List<Process> _processes = new();
@@ -11,7 +13,6 @@ class TaskProgram
     {
        //EngineTests.RunAll();
        //return;
-      //Remeber to add processes.cvs data here//
       int choice = 0;
       Console.WriteLine("Hello, welcome to the CPU Task Schedluling Program");
       _processes.Add(new Process(1, 0, 10, 1, 2, 3));
@@ -53,17 +54,19 @@ class TaskProgram
   }
     
 
-
+// Runs the FCFS scheduling algorithm
 static void FCFS()
   {
     RunSimulation(new FcfsScheduler());
   }
 
+// Runs the Priority scheduling algorithm
 static void Priority()
   {
     RunSimulation(new PriorityScheduler());
   }
 
+// Runs the Round Robin scheduling algorithm
 static void RR()
   {
     Console.Write("Enter a Time Quantum: ");
@@ -71,6 +74,7 @@ static void RR()
     RunSimulation(new RoundRobinScheduler(quantum));
   }
 
+ // Executes the selected scheduler and displasy the results
  static void RunSimulation(IScheduler scheduler)
   {
     var engine = new SimulationEngine(scheduler);
@@ -83,7 +87,8 @@ static void RR()
 
     engine.PrintGanttChart();
   }
-  
+
+// Displays process statistics and average performance metrics
 static void printResults(List<Process> results, IScheduler scheduler)
 {
     Console.WriteLine($"\n*** {scheduler.Name} Scheduling ***\n");
